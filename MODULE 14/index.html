@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 14 - DOM Manipulation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body id="mainBody" class="bg-zinc-50 text-zinc-900 min-h-screen p-6 transition-colors">
+  <div class="max-w-2xl mx-auto space-y-8">
+    <!-- Task 1: Theme Toggle -->
+    <section class="border border-zinc-300 rounded-xl p-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold">1. Appearance Switcher</h2>
+        <button id="toggleThemeBtn" class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium">
+          Toggle Theme
+        </button>
+      </div>
+    </section>
+
+    <!-- Task 2: Live Character Count -->
+    <section class="border border-zinc-300 rounded-xl p-5 space-y-2">
+      <h2 class="text-xl font-bold">2. Live Character Counter</h2>
+      <textarea
+        id="commentBox"
+        rows="3"
+        placeholder="Write your feedback here..."
+        class="w-full border border-zinc-300 rounded-lg p-3 text-zinc-900"
+      ></textarea>
+      <p id="lengthDisplay" class="text-sm opacity-80">Character count: 0</p>
+    </section>
+
+    <!-- Task 3: Render Products as Tailwind Cards -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold">3. Hardware Store</h2>
+      <div id="itemsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+    </section>
+  </div>
+
+  <script>
+    // Task 1: Toggle dark/light theme
+    const mainBody = document.getElementById("mainBody");
+    const toggleThemeBtn = document.getElementById("toggleThemeBtn");
+
+    toggleThemeBtn.addEventListener("click", () => {
+      mainBody.classList.toggle("bg-zinc-50");
+      mainBody.classList.toggle("text-zinc-900");
+      mainBody.classList.toggle("bg-zinc-900");
+      mainBody.classList.toggle("text-zinc-100");
+    });
+
+    // Task 2: Live character count
+    const commentBox = document.getElementById("commentBox");
+    const lengthDisplay = document.getElementById("lengthDisplay");
+
+    commentBox.addEventListener("input", () => {
+      lengthDisplay.textContent = `Character count: ${commentBox.value.length}`;
+    });
+
+    // Task 3: Render array of products as Tailwind cards
+    const storeItems = [
+      { name: "Laptop Stand", price: "₹1,199", dept: "Workspace" },
+      { name: "1080p Webcam", price: "₹2,899", dept: "Video" },
+      { name: "65W GaN Charger", price: "₹2,199", dept: "Power" }
+    ];
+
+    const itemsGrid = document.getElementById("itemsGrid");
+    storeItems.forEach((prod) => {
+      const card = document.createElement("div");
+      card.className = "border border-zinc-300 rounded-xl p-4 shadow-sm";
+
+      const dept = document.createElement("span");
+      dept.className = "text-xs font-semibold uppercase text-emerald-600";
+      dept.textContent = prod.dept;
+
+      const title = document.createElement("h3");
+      title.className = "font-bold text-base mt-1";
+      title.textContent = prod.name;
+
+      const price = document.createElement("p");
+      price.className = "text-sm mt-2 opacity-80";
+      price.textContent = prod.price;
+
+      card.append(dept, title, price);
+      itemsGrid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
