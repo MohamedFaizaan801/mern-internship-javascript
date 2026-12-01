@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 15 - Events & Form Validation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-100 min-h-screen p-6">
+  <div class="max-w-md mx-auto space-y-8">
+    <!-- Tasks 1 & 2: Registration Form with Confirm Password & Show/Hide Toggle -->
+    <section class="bg-white p-6 rounded-xl shadow-sm border border-zinc-200">
+      <h2 class="text-xl font-bold mb-4">Intern Registration</h2>
+      <form id="memberForm" class="space-y-3" novalidate>
+        <div>
+          <label for="memberName" class="block text-sm font-medium">Full Name</label>
+          <input id="memberName" type="text" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+        <div>
+          <label for="memberEmail" class="block text-sm font-medium">Email</label>
+          <input id="memberEmail" type="email" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+        <div>
+          <label for="memberPwd" class="block text-sm font-medium">Password</label>
+          <input id="memberPwd" type="password" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+        <div>
+          <label for="memberConfirmPwd" class="block text-sm font-medium">Confirm Password</label>
+          <input id="memberConfirmPwd" type="password" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+        <label class="flex items-center gap-2 text-sm text-zinc-600 cursor-pointer">
+          <input id="revealPwd" type="checkbox" />
+          Show Passwords
+        </label>
+        <button type="submit" class="w-full bg-emerald-600 text-white py-2 rounded-lg font-medium">
+          Submit Registration
+        </button>
+        <p id="validationMsg" role="status" class="text-sm font-medium"></p>
+      </form>
+    </section>
+
+    <!-- Task 3: Event Delegation on Button List -->
+    <section class="bg-white p-6 rounded-xl shadow-sm border border-zinc-200">
+      <h2 class="text-xl font-bold mb-3">Event Delegation Toolbar</h2>
+      <div id="toolBar" class="flex flex-wrap gap-2">
+        <button data-tool="Git" class="border px-3 py-1.5 rounded-lg hover:bg-zinc-100">Git</button>
+        <button data-tool="GitHub" class="border px-3 py-1.5 rounded-lg hover:bg-zinc-100">GitHub</button>
+        <button data-tool="VS Code" class="border px-3 py-1.5 rounded-lg hover:bg-zinc-100">VS Code</button>
+        <button data-tool="Node.js" class="border px-3 py-1.5 rounded-lg hover:bg-zinc-100">Node.js</button>
+      </div>
+      <p id="toolStatus" class="text-sm text-zinc-600 mt-3">Choose a tool button above.</p>
+    </section>
+  </div>
+
+  <script>
+    const memberForm = document.getElementById("memberForm");
+    const memberPwd = document.getElementById("memberPwd");
+    const memberConfirmPwd = document.getElementById("memberConfirmPwd");
+    const revealPwd = document.getElementById("revealPwd");
+    const validationMsg = document.getElementById("validationMsg");
+
+    // Task 2: Show or hide passwords
+    revealPwd.addEventListener("change", () => {
+      const fieldType = revealPwd.checked ? "text" : "password";
+      memberPwd.type = fieldType;
+      memberConfirmPwd.type = fieldType;
+    });
+
+    // Task 1: Validate fields & confirm password match
+    memberForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("memberName").value.trim();
+      const email = document.getElementById("memberEmail").value.trim();
+      const pwd = memberPwd.value;
+      const confirm = memberConfirmPwd.value;
+      const validEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (name.length < 3) {
+        validationMsg.textContent = "Full name must be at least 3 characters.";
+        validationMsg.className = "text-sm font-medium text-red-600";
+      } else if (!validEmailRegex.test(email)) {
+        validationMsg.textContent = "Please provide a valid email address.";
+        validationMsg.className = "text-sm font-medium text-red-600";
+      } else if (pwd.length < 8) {
+        validationMsg.textContent = "Password must contain at least 8 characters.";
+        validationMsg.className = "text-sm font-medium text-red-600";
+      } else if (pwd !== confirm) {
+        validationMsg.textContent = "Passwords do not match.";
+        validationMsg.className = "text-sm font-medium text-red-600";
+      } else {
+        validationMsg.textContent = "Account registered successfully!";
+        validationMsg.className = "text-sm font-medium text-emerald-600";
+        memberForm.reset();
+      }
+    });
+
+    // Task 3: Single delegated click listener
+    const toolBar = document.getElementById("toolBar");
+    const toolStatus = document.getElementById("toolStatus");
+
+    toolBar.addEventListener("click", (event) => {
+      const btn = event.target.closest("button");
+      if (!btn) return;
+      toolStatus.textContent = `Selected Development Tool: ${btn.dataset.tool}`;
+    });
+  </script>
+</body>
+</html>
