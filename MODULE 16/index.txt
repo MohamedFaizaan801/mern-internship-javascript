@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 16 - Browser Storage</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body id="pageWrapper" class="min-h-screen p-6 transition-colors">
+  <div class="max-w-md mx-auto space-y-6 border rounded-xl p-6">
+    <!-- Task 1: Persistent Theme Selector -->
+    <div class="flex items-center justify-between">
+      <h1 class="text-xl font-bold">Browser Storage Settings</h1>
+      <select id="modeSelect" class="border rounded-lg px-3 py-1.5 text-zinc-900">
+        <option value="light">Light Theme</option>
+        <option value="dark">Dark Theme</option>
+      </select>
+    </div>
+
+    <!-- Task 2: Page Visit Counter -->
+    <p id="visitCounterLabel" class="text-sm font-medium"></p>
+
+    <!-- Task 3: Preserve Form Values in sessionStorage -->
+    <form class="space-y-3">
+      <h2 class="font-semibold">Session Auto-Save Notes</h2>
+      <input
+        id="noteHeading"
+        type="text"
+        placeholder="Note Heading (saved in sessionStorage)"
+        class="w-full border rounded-lg p-2 text-zinc-900"
+      />
+      <textarea
+        id="noteContent"
+        rows="4"
+        placeholder="Type note details (persists across reloads until tab closes)..."
+        class="w-full border rounded-lg p-2 text-zinc-900"
+      ></textarea>
+    </form>
+  </div>
+
+  <script>
+    // Task 1: Save and apply theme via localStorage
+    const pageWrapper = document.getElementById("pageWrapper");
+    const modeSelect = document.getElementById("modeSelect");
+
+    function setPageTheme(theme) {
+      if (theme === "dark") {
+        pageWrapper.className = "min-h-screen p-6 bg-zinc-900 text-zinc-100 transition-colors";
+      } else {
+        pageWrapper.className = "min-h-screen p-6 bg-zinc-50 text-zinc-900 transition-colors";
+      }
+    }
+
+    const currentTheme = localStorage.getItem("faizaan_theme") || "light";
+    modeSelect.value = currentTheme;
+    setPageTheme(currentTheme);
+
+    modeSelect.addEventListener("change", () => {
+      localStorage.setItem("faizaan_theme", modeSelect.value);
+      setPageTheme(modeSelect.value);
+    });
+
+    // Task 2: Page visit counter in localStorage
+    let pageViews = Number(localStorage.getItem("faizaan_visits") || 0) + 1;
+    localStorage.setItem("faizaan_visits", pageViews);
+    document.getElementById("visitCounterLabel").textContent = `Page visits on this browser: ${pageViews}`;
+
+    // Task 3: Preserve form inputs in sessionStorage
+    const noteHeading = document.getElementById("noteHeading");
+    const noteContent = document.getElementById("noteContent");
+
+    noteHeading.value = sessionStorage.getItem("faizaan_heading") || "";
+    noteContent.value = sessionStorage.getItem("faizaan_content") || "";
+
+    noteHeading.addEventListener("input", () => {
+      sessionStorage.setItem("faizaan_heading", noteHeading.value);
+    });
+
+    noteContent.addEventListener("input", () => {
+      sessionStorage.setItem("faizaan_content", noteContent.value);
+    });
+  </script>
+</body>
+</html>
