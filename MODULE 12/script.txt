@@ -1,0 +1,79 @@
+// Task 1: Shape class with Circle and Rectangle subclasses
+class Shape {
+  constructor(type) {
+    this.type = type;
+  }
+  area() {
+    return 0;
+  }
+}
+
+class Circle extends Shape {
+  constructor(radius) {
+    super("Circle");
+    this.radius = radius;
+  }
+  area() {
+    return +(Math.PI * this.radius ** 2).toFixed(2);
+  }
+}
+
+class Rectangle extends Shape {
+  constructor(width, height) {
+    super("Rectangle");
+    this.width = width;
+    this.height = height;
+  }
+  area() {
+    return this.width * this.height;
+  }
+}
+
+const circleShape = new Circle(6);
+const rectShape = new Rectangle(15, 4);
+console.log(`${circleShape.type} Area:`, circleShape.area());
+console.log(`${rectShape.type} Area:`, rectShape.area());
+
+// Task 2: Library class that can add, remove, and list books
+class Library {
+  constructor() {
+    this.catalog = [];
+  }
+  addBook(title) {
+    this.catalog.push(title);
+  }
+  removeBook(title) {
+    this.catalog = this.catalog.filter((book) => book !== title);
+  }
+  listBooks() {
+    return this.catalog;
+  }
+}
+
+const techLibrary = new Library();
+techLibrary.addBook("Refactoring");
+techLibrary.addBook("Effective TypeScript");
+techLibrary.addBook("Algorithms Unlocked");
+techLibrary.removeBook("Effective TypeScript");
+console.log("Library Books:", techLibrary.listBooks());
+
+// Task 3: Bank account class with a private PIN field
+class SecureVaultAccount {
+  #pin;
+  #balance;
+
+  constructor(accountHolder, pinNumber, balance) {
+    this.accountHolder = accountHolder;
+    this.#pin = pinNumber;
+    this.#balance = balance;
+  }
+
+  viewBalance(pinAttempt) {
+    if (pinAttempt !== this.#pin) return "Unauthorized: Incorrect PIN";
+    return `${this.accountHolder} Balance: ₹${this.#balance}`;
+  }
+}
+
+const vault = new SecureVaultAccount("MOHAMED FAIZAAN B", 5678, 9200);
+console.log(vault.viewBalance(9999));
+console.log(vault.viewBalance(5678));
